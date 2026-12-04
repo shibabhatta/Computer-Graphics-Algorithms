@@ -1,11 +1,6 @@
 # Compiled C executables
 *.out
 *.exe
-dda
-bresenham
-circle
-ellipse
-
 # Object files
 *.o
 
