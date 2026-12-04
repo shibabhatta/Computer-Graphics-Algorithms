@@ -1,25 +1,38 @@
+```gitignore
 # Compiled C executables
 *.out
 *.exe
+*.bin
+
+# Specific compiled programs
+dda
+bresenham
+circle
+ellipse
+
 # Object files
 *.o
 
-# Shared libraries
+# Shared and static libraries
 *.so
 *.a
+*.dll
+*.dylib
 
-# Debug files
+# Debug and core dump files
 *.core
 core
 
-# VS Code
+# Build directories
+build/
+bin/
+
+# VS Code settings
 .vscode/
 
-# Temporary files
+# Temporary and backup files
 *.tmp
 *.bak
 *~
 
-# OS files
-.DS_Store
-Thumbs.db
+#
