@@ -1,0 +1,30 @@
+# Compiled C executables
+*.out
+*.exe
+dda
+bresenham
+circle
+ellipse
+
+# Object files
+*.o
+
+# Shared libraries
+*.so
+*.a
+
+# Debug files
+*.core
+core
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
