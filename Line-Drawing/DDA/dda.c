@@ -1,94 +1,59 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <math.h>
 #include <GL/glut.h>
+#include <stdio.h>
+#include <math.h>
 
-int x_start, y_start, x_end, y_end;
+int px0, py0, px1, py1;   // endpoints of the line
 
-void display()
-{
-    glClear(GL_COLOR_BUFFER_BIT);
-
-    float dx = x_end - x_start;
-    float dy = y_end - y_start;
-
-    float step;
-
-    // Calculate steps
-    if (fabs(dx) > fabs(dy))
-        step = fabs(dx);
-    else
-        step = fabs(dy);
-
-    // Handle identical endpoints
-    if (step == 0)
-    {
-        glBegin(GL_POINTS);
-        glVertex2i(x_start, y_start);
-        glEnd();
-        glFlush();
-        return;
-    }
-
-    // Calculate increments
-    float x_inc = dx / step;
-    float y_inc = dy / step;
-
-    // Initialize starting point
-    float x = x_start;
-    float y = y_start;
-
-    glPointSize(3.0);
-    glColor3f(0.0, 1.0, 0.0);
-
-    // Draw pixels
+void drawPixel(int x, int y) {
     glBegin(GL_POINTS);
-
-    for (int i = 0; i <= (int)step; i++)
-    {
-        glVertex2i(roundf(x), roundf(y));
-
-        x += x_inc;
-        y += y_inc;
-    }
-
+    glVertex2i(x, y);
     glEnd();
-    glFlush();
 }
 
-void init()
-{
-    glClearColor(0.0, 0.0, 0.0, 1.0);
+void DDA_Line(int px0, int py0, int px1, int py1) {
+    int dx = px1 - px0;
+    int dy = py1 - py0;
 
-    glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
+    // number of steps = larger of |dx| or |dy|
+    int steps = abs(dx) > abs(dy) ? abs(dx) : abs(dy);
 
-    gluOrtho2D(0, 640, 0, 480);
+    // increment in x and y for each step
+    float xInc = (float)dx / steps;
+    float yInc = (float)dy / steps;
+
+    float x = px0, y = py0;
+    for (int i = 0; i <= steps; i++) {
+        drawPixel((int)round(x), (int)round(y));
+        x += xInc;
+        y += yInc;
+    }
 }
 
-int main(int argc, char **argv)
-{
-    printf("DDA Line Drawing Algorithm\n");
+void display() {
+    glClear(GL_COLOR_BUFFER_BIT);
+    glColor3f(1.0, 0.9, 0.7);   // red line
+    glPointSize(8.0);
+    DDA_Line(px0, py0, px1, py1);
+    glFlush(); //old value remove 
+}
 
-    printf("Enter starting point (x y): ");
-    scanf("%d %d", &x_start, &y_start);
+void init() {
+    glClearColor(1.0, 1.0, 1.0, 1.0);   // white background
+    gluOrtho2D(0, 500, 0, 500);         // 2D coordinate system
+}
 
-    printf("Enter ending point (x y): ");
-    scanf("%d %d", &x_end, &y_end);
+int main(int argc, char** argv) {
+    printf("=== DDA Line Drawing Algorithm ===\n");
+    printf("Enter px0 py0 px1 py1: ");
+    scanf("%d %d %d %d", &px0, &py0, &px1, &py1);
 
     glutInit(&argc, argv);
-
     glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
-    glutInitWindowSize(640, 480);
+    glutInitWindowSize(500, 500);
     glutInitWindowPosition(100, 100);
-
     glutCreateWindow("DDA Line Drawing Algorithm");
-
     init();
-
     glutDisplayFunc(display);
-
     glutMainLoop();
-
     return 0;
 }
